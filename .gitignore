@@ -25,3 +25,6 @@ kotlin-js-store
 # Gradle ignores
 .gradle
 
+# Local worktrees and brainstorm scratch
+.worktrees
+.superpowers
