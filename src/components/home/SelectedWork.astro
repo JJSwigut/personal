@@ -1,5 +1,9 @@
 ---
-import { projects } from "@/data/projects";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("work"))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 ---
@@ -8,20 +12,20 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Selected Work</h2>
-      <span class="idx">01 — Mobile &amp; Product</span>
+      <a class="idx idx-link" href="/work">View all — Mobile &amp; Product →</a>
     </div>
 
     <div class="work-list">
       {
         projects.map((project, i) => (
-          <a class="work-row reveal" href={project.href} target="_blank" rel="noopener noreferrer">
+          <a class="work-row reveal" href={`/work/${project.id}`}>
             <span class="work-num">{pad(i)}</span>
             <div class="work-main">
-              <div class="work-title">{project.title}</div>
-              <p class="work-desc">{project.summary}</p>
+              <div class="work-title">{project.data.title}</div>
+              <p class="work-desc">{project.data.summary}</p>
             </div>
             <div class="work-meta">
-              {project.tags.map((tag) => (
+              {project.data.tags.map((tag) => (
                 <span class="tag">{tag}</span>
               ))}
             </div>
@@ -39,6 +43,12 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
 </section>
 
 <style>
+  .idx-link {
+    transition: color 0.3s var(--ease);
+  }
+  .idx-link:hover {
+    color: var(--coral);
+  }
   .work-list {
     display: flex;
     flex-direction: column;

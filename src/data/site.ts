@@ -46,8 +46,8 @@ export const closing = {
 } as const;
 
 export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#pov" },
-  { label: "Experiments", href: "#experiments" },
-  { label: "Writings", href: "#writings" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Experiments", href: "/experiments" },
+  { label: "Writings", href: "/writings" },
 ] as const;

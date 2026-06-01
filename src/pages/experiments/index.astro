@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+import PageIntro from "@/components/ui/PageIntro.astro";
+import ExperimentGrid from "@/components/ui/ExperimentGrid.astro";
+---
+
+<BaseLayout
+  title="Experiments"
+  description="Side projects, personal tools, dApps, and pay-per-call APIs from Joshua Swigut's internet home."
+>
+  <SiteHeader />
+  <main>
+    <PageIntro
+      eyebrow="03 — Internet home"
+      title="Experiments"
+      lede="The looser corner of the site — side projects, personal tools, on-chain tinkering, and APIs that may or may not survive contact with reality."
+    />
+    <section class="section exp-page-section">
+      <div class="wrap">
+        <ExperimentGrid />
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .exp-page-section {
+    padding-top: clamp(1rem, 3vw, 2rem);
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+}
+const { eyebrow, title, lede } = Astro.props;
+---
+
+<header class="page-intro">
+  <div class="wrap">
+    <div class="eyebrow reveal">{eyebrow}</div>
+    <h1 class="reveal">{title}</h1>
+    {lede && <p class="lede reveal">{lede}</p>}
+  </div>
+</header>
+
+<style>
+  .page-intro {
+    padding-top: clamp(8rem, 16vw, 11rem);
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+  h1 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin-top: 1.6rem;
+  }
+  .lede {
+    margin-top: 1.6rem;
+    max-width: 48ch;
+    color: var(--mist-300);
+    font-size: clamp(1.02rem, 1.6vw, 1.25rem);
+    line-height: 1.6;
+  }
+</style>

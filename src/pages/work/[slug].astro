@@ -1,0 +1,231 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("work");
+  return projects.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <SiteHeader />
+  <main>
+    <article>
+      <header class="case-head">
+        <div class="wrap">
+          <a class="back reveal" href="/work">← All work</a>
+          <h1 class="reveal">{data.title}</h1>
+          <p class="lede reveal">{data.summary}</p>
+          <dl class="meta reveal">
+            <div><dt>Role</dt><dd>{data.role}</dd></div>
+            <div><dt>Context</dt><dd>{data.context}</dd></div>
+            <div><dt>Platform</dt><dd>{data.platform}</dd></div>
+            {
+              data.href && (
+                <div>
+                  <dt>Live</dt>
+                  <dd>
+                    <a href={data.href} target="_blank" rel="noopener noreferrer">
+                      Play Store →
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+        </div>
+      </header>
+
+      <figure class="hero-shot reveal">
+        <div class="wrap">
+          <img src={data.heroImage} alt={data.title} width="1200" height="800" />
+        </div>
+      </figure>
+
+      <div class="wrap case-body">
+        <div class="prose reveal">
+          <Content />
+        </div>
+      </div>
+
+      {
+        data.gallery.length > 0 && (
+          <section class="gallery">
+            <div class="wrap">
+              <div class="shots">
+                {data.gallery.map((src) => (
+                  <img src={src} alt={`${data.title} screenshot`} loading="lazy" class="reveal" />
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <section class="case-cta">
+        <div class="wrap">
+          <a class="next-link" href="/work">← Back to all work</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .case-head {
+    padding-top: clamp(8rem, 16vw, 11rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .back {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mist-400);
+    transition: color 0.3s var(--ease);
+  }
+  .back:hover {
+    color: var(--coral);
+  }
+  h1 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-top: 1.5rem;
+  }
+  .lede {
+    margin-top: 1.4rem;
+    max-width: 52ch;
+    color: var(--mist-300);
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.6;
+  }
+  .meta {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    border-top: 1px solid var(--ink-700);
+    padding-top: 1.6rem;
+  }
+  .meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mist-500);
+    margin-bottom: 0.4rem;
+  }
+  .meta dd {
+    font-weight: 700;
+    color: var(--mist-100);
+  }
+  .meta dd a {
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-shot {
+    margin-block: clamp(2rem, 5vw, 4rem);
+  }
+  .hero-shot img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: cover;
+    object-position: top center;
+    border: 1px solid var(--ink-700);
+    border-radius: 16px;
+  }
+
+  .case-body {
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+  .prose {
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+  .prose :global(h2) {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    letter-spacing: -0.01em;
+    margin-top: 2.6rem;
+    margin-bottom: 1rem;
+  }
+  .prose :global(p) {
+    color: var(--mist-300);
+    font-size: 1.08rem;
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+  }
+  .prose :global(ul) {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
+  }
+  .prose :global(li) {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--mist-300);
+    line-height: 1.65;
+  }
+  .prose :global(li::before) {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.7rem;
+    height: 2px;
+    background: var(--accent-grad);
+  }
+  .prose :global(strong) {
+    color: var(--mist-100);
+  }
+
+  .gallery {
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .shots img {
+    width: 100%;
+    border: 1px solid var(--ink-700);
+    border-radius: 12px;
+    background: var(--ink-900);
+  }
+
+  .case-cta {
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .next-link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mist-300);
+    transition: color 0.3s var(--ease);
+  }
+  .next-link:hover {
+    color: var(--coral);
+  }
+</style>

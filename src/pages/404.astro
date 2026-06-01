@@ -1,0 +1,58 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+---
+
+<BaseLayout title="Not found" description="That page wandered off.">
+  <SiteHeader />
+  <main class="nf">
+    <div class="wrap">
+      <div class="code grad-text">404</div>
+      <h1>This page wandered off.</h1>
+      <p>The link's broken, the page moved, or it never existed. Let's get you home.</p>
+      <a class="home" href="/">← Back to the start</a>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: 70svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding-top: 120px;
+  }
+  .code {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 16vw, 10rem);
+    line-height: 1;
+  }
+  h1 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    letter-spacing: -0.02em;
+    margin-top: 1rem;
+  }
+  p {
+    color: var(--mist-400);
+    margin-top: 1rem;
+    max-width: 42ch;
+    margin-inline: auto;
+  }
+  .home {
+    display: inline-block;
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mist-200);
+  }
+  .home:hover {
+    color: var(--coral);
+  }
+</style>

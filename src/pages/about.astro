@@ -1,0 +1,151 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+import PageIntro from "@/components/ui/PageIntro.astro";
+import SocialLinks from "@/components/ui/SocialLinks.astro";
+import { site } from "@/data/site";
+---
+
+<BaseLayout
+  title="About"
+  description="About Joshua Swigut — an Android engineer in Salt Lake City focused on tactile, well-crafted mobile products."
+>
+  <SiteHeader />
+  <main>
+    <PageIntro
+      eyebrow="Who's behind this"
+      title="About"
+      lede="I'm Josh — an Android engineer who cares a little too much about how software feels."
+    />
+
+    <section class="section about-section">
+      <div class="wrap about-grid">
+        <div class="about-prose reveal">
+          <p>
+            I build mobile products for a living, mostly on Android, mostly in fintech. Over the
+            years that's meant shipping consumer wallets, instant-pay, and banking experiences for
+            hourly and gig workers across the Branch platform — apps like ShiftKey Wallet, Paymint,
+            the Uber Pro Card, and Nursa Direct.
+          </p>
+          <p>
+            What keeps me interested isn't the category — it's the craft. I like the part of the job
+            where a flow goes from working to <em>feeling right</em>: the timing of a transition, the
+            honesty of a loading state, the quiet confidence of an interface that never makes you
+            guess. Good software feels handmade, and I chase that feeling.
+          </p>
+          <p>
+            I also care about the experience on the other side of the screen — the developer one. I
+            invest in tooling, architecture, and the small ergonomics that keep a team shipping fast
+            and enjoying the work. Happy engineers build better products.
+          </p>
+          <p>
+            Outside of the day job I'm usually building something small — personal tools, on-chain
+            experiments, pay-per-call APIs, the occasional internet oddity. And when I'm not writing
+            code, I'm probably making music.
+          </p>
+        </div>
+
+        <aside class="about-side reveal">
+          <div class="side-block">
+            <h3>Currently</h3>
+            <ul>
+              <li>Android engineering, fintech</li>
+              <li>Tinkering with x402 / agent-payable APIs</li>
+              <li>Making tracks on SoundCloud</li>
+            </ul>
+          </div>
+          <div class="side-block">
+            <h3>Based in</h3>
+            <p>{site.location}</p>
+          </div>
+          <div class="side-block">
+            <h3>Find me</h3>
+            <SocialLinks />
+          </div>
+          <div class="side-block">
+            <h3>Say hello</h3>
+            <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .about-section {
+    padding-top: clamp(1rem, 3vw, 2rem);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 0.9fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .about-prose p {
+    color: var(--mist-300);
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    line-height: 1.75;
+    margin-bottom: 1.4rem;
+    max-width: 60ch;
+  }
+  .about-prose em {
+    font-style: normal;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+  .about-side {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-left: 1px solid var(--ink-700);
+    padding-left: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .side-block h3 {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mist-500);
+    margin-bottom: 0.8rem;
+  }
+  .side-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .side-block li,
+  .side-block p {
+    color: var(--mist-200);
+    font-size: 0.95rem;
+  }
+  .email {
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-side {
+      position: static;
+      border-left: none;
+      border-top: 1px solid var(--ink-700);
+      padding-left: 0;
+      padding-top: 2rem;
+    }
+  }
+</style>

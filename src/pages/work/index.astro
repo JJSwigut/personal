@@ -1,0 +1,155 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+import PageIntro from "@/components/ui/PageIntro.astro";
+
+const projects = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected mobile and product work by Joshua Swigut — Android engineering across the Branch fintech platform."
+>
+  <SiteHeader />
+  <main>
+    <PageIntro
+      eyebrow="01 — Mobile & Product"
+      title="Selected Work"
+      lede="A curated set of mobile products I've helped build — weighted toward Android and fintech, where I do my strongest work."
+    />
+
+    <section class="section work-grid-section">
+      <div class="wrap">
+        <div class="work-grid">
+          {
+            projects.map((project) => (
+              <a class="card reveal" href={`/work/${project.id}`}>
+                <div class="card-media">
+                  <img
+                    src={project.data.heroImage}
+                    alt={project.data.title}
+                    loading="lazy"
+                    width="600"
+                    height="800"
+                  />
+                </div>
+                <div class="card-body">
+                  <div class="card-top">
+                    <h2>{project.data.title}</h2>
+                    <span class="card-arrow">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p>{project.data.summary}</p>
+                  <div class="card-tags">
+                    {project.data.tags.map((tag) => (
+                      <span class="tag">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .work-grid-section {
+    padding-top: 0;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.4rem;
+  }
+  .card {
+    border: 1px solid var(--ink-700);
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--ink-800), var(--ink-850));
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.4s var(--ease),
+      border-color 0.4s var(--ease);
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--ink-500);
+  }
+  .card-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ink-900);
+    border-bottom: 1px solid var(--ink-700);
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s var(--ease);
+  }
+  .card:hover .card-media img {
+    transform: scale(1.04);
+  }
+  .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex: 1;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .card-body h2 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.45rem;
+    letter-spacing: -0.01em;
+  }
+  .card-arrow {
+    color: var(--mist-400);
+    transition:
+      transform 0.4s var(--ease),
+      color 0.4s var(--ease);
+  }
+  .card:hover .card-arrow {
+    color: var(--coral);
+    transform: rotate(-45deg);
+  }
+  .card-body p {
+    color: var(--mist-400);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .card-tags {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-top: 0.3rem;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mist-300);
+    border: 1px solid var(--ink-600);
+    border-radius: 100px;
+    padding: 0.3rem 0.75rem;
+  }
+</style>

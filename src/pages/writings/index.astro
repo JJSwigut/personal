@@ -1,0 +1,149 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+import PageIntro from "@/components/ui/PageIntro.astro";
+import { site } from "@/data/site";
+
+const writings = (await getCollection("writings"))
+  .filter((w) => !w.data.draft)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+---
+
+<BaseLayout
+  title="Writings"
+  description="Notes on Android, product craft, and building in public by Joshua Swigut."
+>
+  <SiteHeader />
+  <main>
+    <PageIntro
+      eyebrow="Notes & essays"
+      title="Writings"
+      lede="Occasional notes on Android, product craft, and building in public. New and a little sparse — by design."
+    />
+
+    <section class="section writings-section">
+      <div class="wrap">
+        {
+          writings.length === 0 ? (
+            <div class="empty reveal">
+              <div class="empty-mark">∅</div>
+              <h2>Nothing published yet.</h2>
+              <p>
+                The ink's still drying. When I've got something worth reading, it'll show up here
+                first.
+              </p>
+              <a class="empty-cta" href={`mailto:${site.email}`}>
+                Want a heads up? Email me →
+              </a>
+            </div>
+          ) : (
+            <ul class="post-list">
+              {writings.map((post) => (
+                <li class="reveal">
+                  <a href={`/writings/${post.id}`}>
+                    <time datetime={post.data.publishedAt.toISOString()}>
+                      {post.data.publishedAt.toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </time>
+                    <h2>{post.data.title}</h2>
+                    <p>{post.data.summary}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .writings-section {
+    padding-top: clamp(1rem, 3vw, 2rem);
+  }
+  .empty {
+    border: 1px dashed var(--ink-600);
+    border-radius: 16px;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    background: linear-gradient(180deg, var(--ink-850), transparent);
+  }
+  .empty-mark {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1.2rem;
+  }
+  .empty h2 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .empty p {
+    color: var(--mist-400);
+    max-width: 40ch;
+    margin: 0 auto 2rem;
+    line-height: 1.65;
+  }
+  .empty-cta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .post-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .post-list li {
+    border-top: 1px solid var(--ink-700);
+  }
+  .post-list li:last-child {
+    border-bottom: 1px solid var(--ink-700);
+  }
+  .post-list a {
+    display: block;
+    padding: 2rem 0;
+    transition: padding-left 0.4s var(--ease);
+  }
+  .post-list a:hover {
+    padding-left: 1rem;
+  }
+  .post-list time {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist-500);
+  }
+  .post-list h2 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    margin: 0.5rem 0;
+  }
+  .post-list p {
+    color: var(--mist-400);
+    max-width: 60ch;
+  }
+</style>

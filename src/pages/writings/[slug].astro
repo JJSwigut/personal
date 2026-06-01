@@ -1,0 +1,103 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("writings");
+  return posts
+    .filter((p) => !p.data.draft)
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <SiteHeader />
+  <main>
+    <article class="post">
+      <header class="post-head">
+        <div class="wrap">
+          <a class="back reveal" href="/writings">← All writings</a>
+          <time class="reveal" datetime={data.publishedAt.toISOString()}>
+            {
+              data.publishedAt.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })
+            }
+          </time>
+          <h1 class="reveal">{data.title}</h1>
+        </div>
+      </header>
+      <div class="wrap">
+        <div class="prose reveal">
+          <Content />
+        </div>
+      </div>
+    </article>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .post-head {
+    padding-top: clamp(8rem, 16vw, 11rem);
+    padding-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+  .back {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mist-400);
+  }
+  .back:hover {
+    color: var(--coral);
+  }
+  time {
+    display: block;
+    margin-top: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist-500);
+  }
+  h1 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin-top: 0.8rem;
+    max-width: 22ch;
+  }
+  .prose {
+    max-width: 68ch;
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .prose :global(h2) {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin-top: 2.6rem;
+    margin-bottom: 1rem;
+  }
+  .prose :global(p) {
+    color: var(--mist-300);
+    font-size: 1.08rem;
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+  }
+  .prose :global(a) {
+    color: var(--coral);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
