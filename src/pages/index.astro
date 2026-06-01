@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+import Hero from "@/components/home/Hero.astro";
+import SelectedWork from "@/components/home/SelectedWork.astro";
+import PointOfView from "@/components/home/PointOfView.astro";
+import Experiments from "@/components/home/Experiments.astro";
+import Closing from "@/components/home/Closing.astro";
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main>
+    <Hero />
+    <SelectedWork />
+    <PointOfView />
+    <Experiments />
+    <Closing />
+  </main>
+  <SiteFooter />
+</BaseLayout>

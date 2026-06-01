@@ -4,6 +4,12 @@ build
 out
 kotlin-js-store
 
+# Astro / Node toolchain
+node_modules
+dist
+.astro
+*.log
+
 # IntelliJ ignores
 *.iml
 /*.ipr

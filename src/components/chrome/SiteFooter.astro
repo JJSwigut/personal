@@ -1,0 +1,35 @@
+---
+import { site } from "@/data/site";
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand">{site.shortName.toUpperCase()}</span>
+    <span>© {year} · Built with intent</span>
+    <span>{site.location}</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--ink-700);
+    padding-block: 2.4rem;
+  }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--mist-500);
+    text-transform: uppercase;
+  }
+  .foot .brand {
+    font-size: 0.8rem;
+    color: var(--mist-300);
+  }
+</style>

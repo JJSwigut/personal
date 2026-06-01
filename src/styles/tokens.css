@@ -1,0 +1,42 @@
+/* =========================================================================
+   DESIGN TOKENS — "Refined Charcoal"
+   A cohesive cool monochrome system. The coral→aquamarine gradient is the
+   single signature accent, used sparingly for emphasis, focus, and life.
+   ========================================================================= */
+:root {
+  /* Neutral ink ramp (faintly cool, near-neutral) */
+  --ink-950: #0c0d0f;
+  --ink-900: #121316; /* page base */
+  --ink-850: #16171a;
+  --ink-800: #1b1c20; /* raised surface */
+  --ink-750: #212328;
+  --ink-700: #292b31; /* strong hairline / chip */
+  --ink-600: #34373e; /* border */
+  --ink-500: #45484f;
+  --mist-500: #5d616a; /* faintest text */
+  --mist-400: #7e828c; /* meta text */
+  --mist-300: #9da1ab; /* muted body */
+  --mist-200: #c6c9d0;
+  --mist-100: #e9eaee; /* primary text */
+  --paper: #f4f5f7; /* near-white for inverted CTA */
+
+  /* Signature accent — coral → aquamarine */
+  --coral: #ff7a5c;
+  --aqua: #6fe9c9;
+  --accent-grad: linear-gradient(108deg, var(--coral) 0%, #ffae8a 38%, var(--aqua) 100%);
+  --accent-soft: linear-gradient(108deg, rgba(255, 122, 92, 0.16), rgba(111, 233, 201, 0.16));
+
+  /* Type */
+  --font-display: "Rubik Mono One", sans-serif;
+  --font-body: "Nunito", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing rhythm */
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --section-y: clamp(5rem, 12vw, 11rem);
+  --maxw: 1280px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

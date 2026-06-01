@@ -1,0 +1,75 @@
+---
+import { pointOfView } from "@/data/site";
+---
+
+<section class="section pov" id="pov">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Point of View</h2>
+      <span class="idx">02 — How I build</span>
+    </div>
+    <blockquote class="pov-quote reveal">
+      <span class="mark">“</span>{pointOfView.quote[0]}<span class="grad-text"
+        >{pointOfView.quote[1]}</span
+      >{pointOfView.quote[2]}
+    </blockquote>
+    <div class="pov-cols">
+      {
+        pointOfView.pillars.map((pillar, i) => (
+          <div class="pov-col reveal">
+            <h4>
+              <span class="n">{String(i + 1).padStart(2, "0")}</span> {pillar.title}
+            </h4>
+            <p>{pillar.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pov-quote {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 4.2vw, 3.1rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    max-width: 20ch;
+  }
+  .pov-quote .mark {
+    font-family: var(--font-display);
+    color: var(--ink-600);
+  }
+  .pov-cols {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .pov-col h4 {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .pov-col h4 .n {
+    color: var(--mist-500);
+  }
+  .pov-col p {
+    color: var(--mist-300);
+    font-size: 0.96rem;
+  }
+
+  @media (max-width: 760px) {
+    .pov-cols {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

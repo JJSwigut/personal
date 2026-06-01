@@ -1,0 +1,68 @@
+---
+import { closing, site } from "@/data/site";
+import SocialLinks from "@/components/ui/SocialLinks.astro";
+---
+
+<section class="closing" id="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal">{closing.eyebrow}</div>
+    <h2 class="reveal">{closing.headline[0]}<br />{closing.headline[1]}</h2>
+    <a class="email-link reveal" href={`mailto:${site.email}`}>{site.email}</a>
+    <div class="closing-socials reveal">
+      <SocialLinks />
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing {
+    padding-block: clamp(6rem, 14vw, 12rem);
+    text-align: center;
+    position: relative;
+  }
+  .closing :global(.eyebrow) {
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  h2 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2.4rem, 8vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 3vw, 2rem);
+    margin-top: 2.4rem;
+    padding-bottom: 0.4rem;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+  }
+  .email-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent-grad);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .email-link:hover::after {
+    transform: scaleX(1);
+  }
+  .closing-socials {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+  }
+</style>

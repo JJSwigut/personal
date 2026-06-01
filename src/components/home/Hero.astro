@@ -1,0 +1,317 @@
+---
+import { hero, site } from "@/data/site";
+import SocialLinks from "@/components/ui/SocialLinks.astro";
+---
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-eyebrow eyebrow anim d1">{hero.eyebrow}</div>
+      <h1>
+        <span class="wordmark anim d2">{site.name}</span>
+        <span class="anim d3">
+          {hero.headline[0]}<em class="grad-text">{hero.headline[1]}</em>{hero.headline[2]}
+        </span>
+      </h1>
+      <p class="hero-sub anim d4">
+        <strong>{site.role}</strong>{
+          hero.body.slice(site.role.length)
+        }
+      </p>
+      <div class="hero-actions anim d5">
+        <a href={hero.primaryCta.href} class="btn-primary">
+          <span>{hero.primaryCta.label}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a href={`mailto:${site.email}`} class="btn-ghost">Drop me a line <span class="arrow">→</span></a>
+      </div>
+      <div class="hero-socials anim d5">
+        <SocialLinks />
+      </div>
+    </div>
+
+    <div class="portrait anim">
+      <div class="portrait-inner">
+        <img src="/profile_pic.png" alt={site.name} width="340" height="340" />
+      </div>
+      <span class="ring-label">{site.location}</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span class="line"></span> Scroll</div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-top: 100px;
+    padding-bottom: 4rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.85fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .hero-eyebrow {
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 7vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--mist-100);
+  }
+  .wordmark {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 3.1rem);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    margin-bottom: 1.1rem;
+    font-weight: 400;
+  }
+  h1 em {
+    font-style: normal;
+  }
+  .hero-sub {
+    margin-top: 1.8rem;
+    max-width: 34ch;
+    font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+    color: var(--mist-300);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .hero-sub strong {
+    color: var(--mist-100);
+    font-weight: 700;
+  }
+  .hero-actions {
+    margin-top: 2.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-950);
+    background: var(--paper);
+    padding: 0.95rem 1.5rem;
+    border-radius: 2px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
+  }
+  .btn-primary span,
+  .btn-primary svg {
+    position: relative;
+    z-index: 1;
+  }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent-grad);
+    transform: translateY(101%);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px -16px rgba(255, 122, 92, 0.5);
+  }
+  .btn-primary:hover::before {
+    transform: translateY(0);
+  }
+  .btn-ghost {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mist-300);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition:
+      color 0.3s var(--ease),
+      gap 0.3s var(--ease);
+  }
+  .btn-ghost:hover {
+    color: var(--mist-100);
+    gap: 0.9rem;
+  }
+  .btn-ghost .arrow {
+    color: var(--aqua);
+  }
+  .hero-socials {
+    margin-top: 2.8rem;
+  }
+
+  /* Portrait */
+  .portrait {
+    position: relative;
+    justify-self: center;
+    width: clamp(220px, 26vw, 340px);
+    aspect-ratio: 1;
+  }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: var(--accent-grad);
+    -webkit-mask: radial-gradient(circle, transparent 67%, #000 68%);
+    mask: radial-gradient(circle, transparent 67%, #000 68%);
+    opacity: 0.85;
+    animation: spin 18s linear infinite;
+  }
+  .portrait-inner {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(120% 120% at 30% 20%, #2c2e34, #121316 70%);
+    box-shadow:
+      inset 0 0 0 1px var(--ink-600),
+      0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  }
+  .portrait-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .ring-label {
+    position: absolute;
+    bottom: -6%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--mist-400);
+    background: var(--ink-850);
+    padding: 0.35rem 0.8rem;
+    border-radius: 2px;
+    border: 1px solid var(--ink-700);
+    white-space: nowrap;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* scroll cue */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: var(--gutter);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mist-500);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .scroll-cue .line {
+    width: 44px;
+    height: 1px;
+    background: var(--ink-600);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-cue .line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: var(--accent-grad);
+    animation: slide 2.4s var(--ease) infinite;
+  }
+  @keyframes slide {
+    0% {
+      transform: translateX(-120%);
+    }
+    100% {
+      transform: translateX(280%);
+    }
+  }
+
+  /* staggered load */
+  .anim {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: rise 0.9s var(--ease-out) forwards;
+  }
+  .d1 {
+    animation-delay: 0.1s;
+  }
+  .d2 {
+    animation-delay: 0.22s;
+  }
+  .d3 {
+    animation-delay: 0.34s;
+  }
+  .d4 {
+    animation-delay: 0.46s;
+  }
+  .d5 {
+    animation-delay: 0.58s;
+  }
+  .portrait.anim {
+    animation-delay: 0.3s;
+    animation-duration: 1s;
+  }
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .portrait {
+      grid-row: 1;
+      order: -1;
+      width: clamp(180px, 50vw, 260px);
+    }
+    .hero-sub {
+      max-width: none;
+    }
+    .scroll-cue {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
