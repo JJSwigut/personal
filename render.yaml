@@ -1,0 +1,39 @@
+# Render blueprint for the Astro static site.
+# https://render.com/docs/blueprint-spec
+#
+# IMPORTANT: applying this as a new Blueprint creates a service named below.
+# To keep your EXISTING service + custom domain + DNS, either:
+#   (a) set `name` to match your current Render service, or
+#   (b) just update the existing service's settings in the dashboard to match
+#       the buildCommand / staticPublishPath here (recommended — domain stays put).
+#
+# Note: the current existing service must be a *Static Site*. If it's a Web
+# Service (server/Docker), create a new Static Site with these settings and
+# move the custom domain over to it.
+
+services:
+  - type: web
+    name: jjswigut-site
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+    headers:
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY

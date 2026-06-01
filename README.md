@@ -55,19 +55,27 @@ docs/mockups/      # original standalone HTML design mockup
 All colors, type, spacing, and motion live in [`src/styles/tokens.css`](src/styles/tokens.css)
 as CSS custom properties. Change the system there and it propagates everywhere.
 
-## Deployment (Cloudflare Pages)
+## Deployment (Render — static site)
 
-The site is fully static, so no Astro adapter is needed.
+The site is fully static, so no Astro adapter is needed. It deploys to Render,
+with DNS managed at Bluehost (the domain points at Render). Config lives in
+[`render.yaml`](render.yaml).
 
-| Setting              | Value           |
-| -------------------- | --------------- |
-| Build command        | `npm run build` |
-| Build output directory | `dist`        |
-| Node version         | 20+             |
+| Setting               | Value                          |
+| --------------------- | ------------------------------ |
+| Service type          | Static Site                    |
+| Build command         | `npm install && npm run build` |
+| Publish directory      | `dist`                         |
+| Node version          | 20 (`NODE_VERSION`)            |
 
-Caching/security headers are configured in [`public/_headers`](public/_headers).
-DNS, the `www → jjswigut.com` redirect, and the `api.jjswigut.com` (Railway)
-record are managed in the Cloudflare dashboard.
+Caching + security headers are defined in `render.yaml`. The `www`/apex
+redirect and custom domain are managed in the Render dashboard; `api.jjswigut.com`
+stays on Railway, independent of this deploy.
+
+> **Before switching the live deploy:** the existing Render service is configured
+> for the old Kobweb/Gradle build. Update its settings (or apply `render.yaml`)
+> to the Astro build above *before* merging to `main`, or the deploy will fail
+> trying to run Gradle.
 
 ---
 
