@@ -4,7 +4,7 @@ export const site = {
   name: "Joshua Swigut",
   shortName: "Joshua Swigut",
   role: "Android Engineer",
-  location: "Salt Lake City, UT",
+  location: "Buffalo, NY",
   email: "jjswigut@gmail.com",
   url: "https://jjswigut.com",
   description:
