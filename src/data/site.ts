@@ -24,11 +24,11 @@ export const now = {
   parent: "Block, Inc.",
   role: "Software Engineer",
   headline: ["Building money tools ", "families can trust", "."],
-  body: "These days I'm a software engineer at Cash App, working on Cash App Families — the products that help families and teens manage money together. I lead Android and partner across server, iOS, and web to ship account and safety systems end to end.",
+  body: "These days I'm a software engineer at Cash App, working on Cash App Families. Lately that's meant Sprout — Cash App's managed accounts for kids 6 to 12 — where I lead Android and partner across server, iOS, and web to ship the account and safety systems end to end.",
   highlights: [
     {
       label: "Technical leadership",
-      body: "Driving cross-functional work across Cash App Families — sponsored accounts, teen money tools, and the account systems behind them.",
+      body: "Leading Android for Sprout — managed accounts for kids 6 to 12 — and the broader Cash App Families account and safety systems.",
     },
     {
       label: "Full-stack delivery",
