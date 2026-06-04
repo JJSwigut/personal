@@ -1,0 +1,145 @@
+---
+import { now } from "@/data/site";
+---
+
+<section class="section now" id="now">
+  <div class="wrap now-grid">
+    <aside class="now-meta reveal">
+      <span class="eyebrow">{now.eyebrow}</span>
+      <div class="now-co">{now.company}</div>
+      <div class="now-parent">{now.parent}</div>
+      <div class="now-role">{now.role}</div>
+    </aside>
+
+    <div class="now-main">
+      <h2 class="reveal">
+        {now.headline[0]}<em class="grad-text">{now.headline[1]}</em>{now.headline[2]}
+      </h2>
+      <p class="now-body reveal">{now.body}</p>
+      <ul class="now-highlights">
+        {
+          now.highlights.map((h) => (
+            <li class="reveal">
+              <span class="h-label">{h.label}</span>
+              <p>{h.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .now {
+    border-top: 1px solid var(--ink-700);
+  }
+  .now-grid {
+    display: grid;
+    grid-template-columns: 0.5fr 1.5fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .now-meta {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .now-meta .eyebrow {
+    margin-bottom: 1.2rem;
+  }
+  .now-co {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+    line-height: 1.1;
+    color: var(--mist-100);
+  }
+  .now-parent {
+    color: var(--mist-400);
+    font-size: 0.95rem;
+  }
+  .now-role {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--aqua);
+  }
+
+  .now-main h2 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(1.9rem, 4.4vw, 3.3rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .now-main h2 em {
+    font-style: normal;
+  }
+  .now-body {
+    margin-top: 1.6rem;
+    max-width: 56ch;
+    color: var(--mist-300);
+    font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+    line-height: 1.65;
+  }
+  .now-highlights {
+    list-style: none;
+    margin-top: 2.8rem;
+    display: grid;
+    gap: 0;
+  }
+  .now-highlights li {
+    display: grid;
+    grid-template-columns: 0.4fr 1fr;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--ink-700);
+  }
+  .now-highlights li:last-child {
+    border-bottom: 1px solid var(--ink-700);
+  }
+  .h-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mist-200);
+    padding-top: 0.15rem;
+  }
+  .now-highlights p {
+    color: var(--mist-400);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    max-width: 48ch;
+  }
+
+  @media (max-width: 860px) {
+    .now-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .now-meta {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 1.2rem;
+    }
+    .now-meta .eyebrow {
+      width: 100%;
+      margin-bottom: 0.4rem;
+    }
+    .now-role {
+      margin-top: 0;
+    }
+    .now-highlights li {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+</style>

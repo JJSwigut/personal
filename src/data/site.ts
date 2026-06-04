@@ -18,6 +18,29 @@ export const hero = {
   primaryCta: { label: "View Selected Work", href: "#work" },
 } as const;
 
+export const now = {
+  eyebrow: "Now",
+  company: "Cash App",
+  parent: "Block, Inc.",
+  role: "Software Engineer",
+  headline: ["Building money tools ", "families can trust", "."],
+  body: "These days I'm a software engineer at Cash App, working on Cash App Families — the products that help families and teens manage money together. I lead Android and partner across server, iOS, and web to ship account and safety systems end to end.",
+  highlights: [
+    {
+      label: "Technical leadership",
+      body: "Driving cross-functional work across Cash App Families — sponsored accounts, teen money tools, and the account systems behind them.",
+    },
+    {
+      label: "Full-stack delivery",
+      body: "Shipping features end to end across Android, server, iOS, web, and protos — the systems, not just the screens.",
+    },
+    {
+      label: "Raising the team",
+      body: "Internal talks and AI-assisted developer tooling that other engineers actually adopt — making the whole team faster, not just me.",
+    },
+  ],
+} as const;
+
 export const pointOfView = {
   quote: [
     "The best software feels like it was ",
