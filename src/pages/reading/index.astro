@@ -1,0 +1,163 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+import PageIntro from "@/components/ui/PageIntro.astro";
+
+const items = (await getCollection("reading")).sort(
+  (a, b) => b.data.score - a.data.score,
+);
+
+const fmt = (iso?: string) =>
+  iso
+    ? new Date(iso).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+      })
+    : "";
+---
+
+<BaseLayout
+  title="Reading"
+  description="An auto-curated feed of interesting AI and tech articles, aggregated from sources Joshua Swigut follows."
+>
+  <SiteHeader />
+  <main>
+    <PageIntro
+      eyebrow="Auto-curated feed"
+      title="Reading"
+      lede="A self-refreshing firehose of Kotlin, Compose, Android, and cool open-source projects — plus AI model releases and the topics I'm watching. Aggregated from sources I trust, ranked by relevance and recency. No searching required."
+    />
+
+    <section class="section reading-section">
+      <div class="wrap">
+        {
+          items.length === 0 ? (
+            <div class="empty reveal">
+              <div class="empty-mark">∅</div>
+              <h2>The feed is warming up.</h2>
+              <p>
+                Sources haven't been pulled yet, or every feed was unreachable at
+                build time. Check back after the next rebuild.
+              </p>
+            </div>
+          ) : (
+            <ul class="feed-list">
+              {items.map((item) => (
+                <li class="reveal">
+                  <a href={item.data.link} target="_blank" rel="noopener noreferrer">
+                    <div class="meta">
+                      <span class="source">{item.data.source}</span>
+                      {item.data.publishedAt && (
+                        <time datetime={item.data.publishedAt}>
+                          {fmt(item.data.publishedAt)}
+                        </time>
+                      )}
+                    </div>
+                    <h2>{item.data.title}</h2>
+                    {item.data.summary && <p>{item.data.summary}</p>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .reading-section {
+    padding-top: clamp(1rem, 3vw, 2rem);
+  }
+  .empty {
+    border: 1px dashed var(--ink-600);
+    border-radius: 16px;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    background: linear-gradient(180deg, var(--ink-850), transparent);
+  }
+  .empty-mark {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1.2rem;
+  }
+  .empty h2 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .empty p {
+    color: var(--mist-400);
+    max-width: 44ch;
+    margin: 0 auto;
+    line-height: 1.65;
+  }
+
+  .feed-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .feed-list li {
+    border-top: 1px solid var(--ink-700);
+  }
+  .feed-list li:last-child {
+    border-bottom: 1px solid var(--ink-700);
+  }
+  .feed-list a {
+    display: block;
+    padding: 1.6rem 0;
+    transition: padding-left 0.4s var(--ease);
+  }
+  .feed-list a:hover {
+    padding-left: 1rem;
+  }
+  .feed-list .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .feed-list .source {
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+  .feed-list time {
+    color: var(--mist-500);
+  }
+  .feed-list h2 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+    line-height: 1.25;
+    margin: 0.5rem 0;
+    transition: color 0.3s var(--ease);
+  }
+  .feed-list a:hover h2 {
+    color: var(--mist-100);
+  }
+  .feed-list p {
+    color: var(--mist-400);
+    max-width: 70ch;
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+</style>

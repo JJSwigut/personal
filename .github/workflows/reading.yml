@@ -1,0 +1,32 @@
+# Keeps the /reading aggregator fresh.
+#
+# The site is static, so new articles only appear when the site rebuilds. This
+# cron pings Render's deploy hook on a schedule, triggering a rebuild that
+# re-fetches and re-ranks all feeds (see src/lib/reading.ts).
+#
+# SETUP (one time):
+#   1. In Render → your static site → Settings → Deploy Hook, copy the URL.
+#   2. In GitHub → repo → Settings → Secrets and variables → Actions,
+#      add a secret named RENDER_DEPLOY_HOOK with that URL.
+#
+# Adjust the schedule below to taste. Cron is UTC.
+
+name: Refresh reading feed
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # every 6 hours
+  workflow_dispatch: {} # allow manual runs from the Actions tab
+
+jobs:
+  trigger-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deploy
+        run: |
+          if [ -z "${{ secrets.RENDER_DEPLOY_HOOK }}" ]; then
+            echo "RENDER_DEPLOY_HOOK secret is not set — skipping." >&2
+            exit 1
+          fi
+          curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+          echo "Rebuild triggered."

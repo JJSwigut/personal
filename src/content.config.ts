@@ -1,5 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { loadReading } from "@/lib/reading";
 
 const work = defineCollection({
   loader: glob({ base: "./src/content/work", pattern: "**/*.mdx" }),
@@ -29,4 +30,17 @@ const writings = defineCollection({
   }),
 });
 
-export const collections = { work, writings };
+// Aggregated articles, fetched + ranked at build time (see src/lib/reading.ts).
+const reading = defineCollection({
+  loader: async () => await loadReading(),
+  schema: z.object({
+    title: z.string(),
+    link: z.string().url(),
+    source: z.string(),
+    publishedAt: z.string().optional(),
+    summary: z.string(),
+    score: z.number(),
+  }),
+});
+
+export const collections = { work, writings, reading };

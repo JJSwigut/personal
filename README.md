@@ -70,14 +70,5 @@ with DNS managed at Bluehost (the domain points at Render). Config lives in
 
 Caching + security headers are defined in `render.yaml`. The `www`/apex
 redirect and custom domain are managed in the Render dashboard; `api.jjswigut.com`
-stays on Railway, independent of this deploy.
-
-> **Before switching the live deploy:** the existing Render service is configured
-> for the old Kobweb/Gradle build. Update its settings (or apply `render.yaml`)
-> to the Astro build above *before* merging to `main`, or the deploy will fail
-> trying to run Gradle.
-
----
-
-> The previous Kobweb (Kotlin/Compose) implementation lives in `site/` and the Gradle
-> files at the repo root. These are retired and can be removed once this build is deployed.
+stays on Railway, independent of this deploy. The Render service builds from
+`main` and auto-deploys on push.
