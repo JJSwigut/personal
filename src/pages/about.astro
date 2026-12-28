@@ -9,45 +9,40 @@ import { site } from "@/data/site";
 
 <BaseLayout
   title="About"
-  description="About Joshua Swigut — an Android engineer in Buffalo, NY focused on tactile, well-crafted mobile products."
+  description="Joshua Swigut is an Android engineer in Buffalo, NY. He leads Android for Cash App's kids' accounts and builds his own Kotlin apps."
 >
   <SiteHeader />
   <main>
     <PageIntro
       eyebrow="Who's behind this"
       title="About"
-      lede="I'm Josh — an Android engineer who cares a little too much about how software feels."
+      lede="I'm Josh. I'm an Android engineer at Cash App, and I live in Buffalo."
     />
 
     <section class="section about-section">
       <div class="wrap about-grid">
         <div class="about-prose reveal">
           <p>
-            I build mobile products for a living, mostly on Android. These days I'm a software
-            engineer at <em>Cash App</em>, working on Cash App Families. Lately that's meant
-            Sprout — Cash App's managed accounts for kids 6 to 12 — where I lead Android and
-            partner across server, iOS, and web to ship the account and safety systems end to end.
+            At Cash App I work on Families, and I lead Android for Sprout, the parent-managed
+            accounts for kids 6 to 12 that launched in April 2026. I also work across server, iOS
+            and web when a feature needs it.
           </p>
           <p>
-            Before Cash App, I spent years in fintech shipping consumer wallets, instant-pay, and
-            banking experiences for hourly and gig workers across the Branch platform — apps like
-            ShiftKey Wallet, Paymint, the Uber Pro Card, and Nursa Direct.
+            Before that I was at <a href="/work">Branch</a>, building Android apps that get hourly
+            and gig workers paid sooner: ShiftKey Wallet, Paymint, the Uber Pro Card and Nursa
+            Direct.
           </p>
           <p>
-            What keeps me interested isn't the category — it's the craft. I like the part of the job
-            where a flow goes from working to <em>feeling right</em>: the timing of a transition, the
-            honesty of a loading state, the quiet confidence of an interface that never makes you
-            guess. Good software feels handmade, and I chase that feeling.
+            I like working on developer tools as much as apps. I give internal talks, build
+            AI-assisted tooling for my team, and contribute to open source. The chat search in
+            <a href="https://github.com/aaif-goose/goose/pull/1790">Goose's desktop app</a> started
+            as my pull request.
           </p>
           <p>
-            I also care about the experience on the other side of the screen — the developer one. I
-            invest in tooling, architecture, and the small ergonomics that keep a team shipping fast
-            and enjoying the work. Happy engineers build better products.
-          </p>
-          <p>
-            Outside of the day job I'm usually building something small — personal tools, on-chain
-            experiments, pay-per-call APIs, the occasional internet oddity. And when I'm not writing
-            code, I'm probably making music.
+            Outside of work I build <a href="/projects">my own apps</a>. Eventide is for checking
+            tides and marine weather, and Oops All PRs is a workout log for Android and iOS. I also
+            make music, which is on
+            <a href="https://www.soundcloud.com/swigut">SoundCloud</a>.
           </p>
         </div>
 
@@ -56,8 +51,8 @@ import { site } from "@/data/site";
             <h3>Currently</h3>
             <ul>
               <li>Software Engineer @ Cash App</li>
-              <li>Tinkering with x402 / agent-payable APIs</li>
-              <li>Making tracks on SoundCloud</li>
+              <li>Building Eventide and Oops All PRs</li>
+              <li>Making music</li>
             </ul>
           </div>
           <div class="side-block">
@@ -80,6 +75,15 @@ import { site } from "@/data/site";
 </BaseLayout>
 
 <style>
+  .about-prose a {
+    color: var(--mist-100);
+    text-decoration: underline;
+    text-decoration-color: var(--ink-500);
+    text-underline-offset: 0.25em;
+  }
+  .about-prose a:hover {
+    color: var(--aqua);
+  }
   .about-section {
     padding-top: clamp(1rem, 3vw, 2rem);
   }

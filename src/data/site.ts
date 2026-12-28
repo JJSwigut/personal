@@ -8,14 +8,14 @@ export const site = {
   email: "jjswigut@gmail.com",
   url: "https://jjswigut.com",
   description:
-    "Joshua Swigut — Android engineer building mobile products that feel tactile, deliberate, and alive.",
+    "Joshua Swigut is an Android engineer at Cash App, where he leads Android for kids' accounts. He also builds his own apps in Kotlin.",
 } as const;
 
 export const hero = {
-  eyebrow: "Android Engineer · Personal Internet Home",
-  headline: ["I build apps that feel ", "tactile,", " deliberate & alive."],
-  body: "Android engineer shipping mobile products people actually feel — with a soft spot for developer experience, side experiments, and the odd internet artifact.",
-  primaryCta: { label: "View Selected Work", href: "#work" },
+  eyebrow: "Android at Cash App",
+  headline: ["I build ", "money apps", " for Android."],
+  body: "I lead Android for Cash App's kids' accounts. Before that I worked on the wallets that pay nurses, Uber drivers and gig workers. On my own time I make apps for tides and lifting.",
+  primaryCta: { label: "See my projects", href: "#projects" },
 } as const;
 
 export const now = {
@@ -23,55 +23,37 @@ export const now = {
   company: "Cash App",
   parent: "Block, Inc.",
   role: "Software Engineer",
-  headline: ["Building money tools ", "families can trust", "."],
-  body: "These days I'm a software engineer at Cash App, working on Cash App Families. Lately that's meant Sprout — Cash App's managed accounts for kids 6 to 12 — where I lead Android and partner across server, iOS, and web to ship the account and safety systems end to end.",
+  headline: ["Cash App accounts for ", "kids 6 to 12", "."],
+  body: "I work on Cash App Families and lead Android for Sprout, our parent-managed accounts for kids. It launched in April 2026: parents open and run the account, and kids get a debit card and savings that earn interest.",
+  link: {
+    label: "Read the launch announcement",
+    href: "https://cash.app/press/managed-accounts-families",
+  },
   highlights: [
     {
-      label: "Technical leadership",
-      body: "Leading Android for Sprout — managed accounts for kids 6 to 12 — and the broader Cash App Families account and safety systems.",
+      label: "Android lead",
+      body: "Sprout, plus the wider Families account and safety systems.",
     },
     {
-      label: "Full-stack delivery",
-      body: "Shipping features end to end across Android, server, iOS, web, and protos — the systems, not just the screens.",
+      label: "Beyond Android",
+      body: "I ship features across server, iOS, web and protos too, when that's what it takes to get them out.",
     },
     {
-      label: "Raising the team",
-      body: "Internal talks and AI-assisted developer tooling that other engineers actually adopt — making the whole team faster, not just me.",
-    },
-  ],
-} as const;
-
-export const pointOfView = {
-  quote: [
-    "The best software feels like it was ",
-    "made by hand",
-    " — fast, honest, and quietly considered down to the last detail.",
-  ],
-  pillars: [
-    {
-      title: "Craft over noise",
-      body: "I sweat the small interactions — motion, timing, haptics, empty states. The stuff users don't notice until it's missing.",
-    },
-    {
-      title: "Developer experience",
-      body: "Good products come from happy teams. I invest in tooling, architecture, and DX so shipping stays fast and fun.",
-    },
-    {
-      title: "Always building",
-      body: "Side experiments, dApps, and tiny tools keep my hands dirty and my taste sharp. The web should be a place to tinker.",
+      label: "Tooling",
+      body: "Internal talks and AI-assisted developer tools that other engineers on the team use.",
     },
   ],
 } as const;
 
 export const closing = {
-  eyebrow: "Let's connect",
-  headline: ["Got something", "worth building?"],
+  eyebrow: "Contact",
+  headline: ["Want to talk?", "Email me."],
 } as const;
 
 export const nav = [
   { label: "Work", href: "/work" },
+  { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Experiments", href: "/experiments" },
   { label: "Writings", href: "/writings" },
   { label: "Reading", href: "/reading" },
 ] as const;

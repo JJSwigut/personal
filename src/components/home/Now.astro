@@ -16,6 +16,9 @@ import { now } from "@/data/site";
         {now.headline[0]}<em class="grad-text">{now.headline[1]}</em>{now.headline[2]}
       </h2>
       <p class="now-body reveal">{now.body}</p>
+      <a class="now-link reveal" href={now.link.href} target="_blank" rel="noopener noreferrer">
+        {now.link.label} →
+      </a>
       <ul class="now-highlights">
         {
           now.highlights.map((h) => (
@@ -31,6 +34,16 @@ import { now } from "@/data/site";
 </section>
 
 <style>
+  .now-link {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-weight: 700;
+    color: var(--aqua);
+  }
+  .now-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
   .now {
     border-top: 1px solid var(--ink-700);
   }

@@ -28,13 +28,13 @@ npm run check    # astro + TypeScript diagnostics
 
 ```
 src/
-  data/            # typed content: site copy, projects, experiments, socials
+  data/            # typed content: site copy, projects, open source, socials
   styles/          # tokens.css (design system) + global.css
   layouts/         # BaseLayout.astro (meta, fonts, reveal/header scripts)
   components/
     chrome/        # SiteHeader, SiteFooter
-    home/          # Hero, SelectedWork, PointOfView, Experiments, Closing
-    ui/            # SocialLinks
+    home/          # Hero, Now, Projects, OpenSource, SelectedWork, Closing
+    ui/            # ProjectList, ContributionList, PageIntro, SocialLinks
   pages/
     index.astro    # homepage
 public/            # static assets (profile photo, favicon)
@@ -48,7 +48,7 @@ docs/mockups/      # original standalone HTML design mockup
   Set `featured: true` to surface a project on the homepage.
 - **Writings** — `src/content/writings/*.mdx`. Copy `hello-world.mdx`, flip
   `draft: false`, and write.
-- **Experiments / socials / homepage copy** — typed TS in `src/data/`.
+- **Projects / open source / socials / homepage copy** — typed TS in `src/data/`.
 
 ## Design tokens
 

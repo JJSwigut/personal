@@ -1,0 +1,70 @@
+---
+import { contributions } from "@/data/projects";
+---
+
+<div class="contribs">
+  {
+    contributions.map((c) => (
+      <article class="contrib reveal">
+        <div>
+          <h3>{c.project}</h3>
+          <p>{c.about}</p>
+        </div>
+        <ul>
+          {c.items.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .contrib {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 1.2rem clamp(2rem, 5vw, 5rem);
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--ink-700);
+  }
+  .contrib:first-child {
+    padding-top: 0;
+  }
+  h3 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--mist-100);
+  }
+  p {
+    margin-top: 0.4rem;
+    max-width: 36ch;
+    color: var(--mist-300);
+  }
+  ul {
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+  }
+  a {
+    color: var(--mist-100);
+    text-decoration: underline;
+    text-decoration-color: var(--ink-500);
+    text-underline-offset: 0.3em;
+  }
+  a:hover {
+    color: var(--aqua);
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 760px) {
+    .contrib {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

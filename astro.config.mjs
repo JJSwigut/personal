@@ -7,6 +7,7 @@ export default defineConfig({
   // Static output for now; add an adapter (e.g. @astrojs/cloudflare) at deploy time.
   output: "static",
   integrations: [mdx()],
+  redirects: { "/experiments": "/projects" },
   build: {
     inlineStylesheets: "auto",
   },
