@@ -4,6 +4,7 @@ import SiteHeader from "@/components/chrome/SiteHeader.astro";
 import SiteFooter from "@/components/chrome/SiteFooter.astro";
 import PageIntro from "@/components/ui/PageIntro.astro";
 import SocialLinks from "@/components/ui/SocialLinks.astro";
+import { career } from "@/data/career";
 import { site } from "@/data/site";
 ---
 
@@ -23,17 +24,17 @@ import { site } from "@/data/site";
       <div class="wrap about-grid">
         <div class="about-prose reveal">
           <p>
-            At Cash App I work on Families, and I lead Android for Sprout, the parent-managed
-            accounts for kids 6 to 12 that launched in April 2026. I also work across server, iOS
-            and web when a feature needs it.
+            I got into software the long way. I managed a Chipotle, then helped run a Red Robin, and
+            in 2021 I left restaurants for an Android job at Branch.
           </p>
           <p>
-            Before that I was at <a href="/work">Branch</a>, building Android apps that get hourly
-            and gig workers paid sooner: ShiftKey Wallet, Paymint, the Uber Pro Card and Nursa
-            Direct.
+            At <a href="/work">Branch</a> I worked on apps that get hourly and gig workers paid
+            sooner, including the Uber Pro Card and Nursa Direct. I joined Cash App in 2024 to work
+            on Families, where I lead Android for Sprout, the parent-managed accounts for kids 6 to
+            12. I work in the iOS and backend code as well.
           </p>
           <p>
-            I like working on developer tools as much as apps. I give internal talks, build
+            I like working on developer tools as much as apps. I teach internal sessions, build
             AI-assisted tooling for my team, and contribute to open source. The chat search in
             <a href="https://github.com/aaif-goose/goose/pull/1790">Goose's desktop app</a> started
             as my pull request.
@@ -44,6 +45,22 @@ import { site } from "@/data/site";
             make music, which is on
             <a href="https://www.soundcloud.com/swigut">SoundCloud</a>.
           </p>
+
+          <h2>Where I've worked</h2>
+          <ol class="career">
+            {
+              career.map((job) => (
+                <li>
+                  <div class="career-head">
+                    <h3>{job.company}</h3>
+                    <span>{job.dates}</span>
+                  </div>
+                  <div class="career-role">{job.role}</div>
+                  <p>{job.summary}</p>
+                </li>
+              ))
+            }
+          </ol>
         </div>
 
         <aside class="about-side reveal">
@@ -75,6 +92,42 @@ import { site } from "@/data/site";
 </BaseLayout>
 
 <style>
+  .about-prose h2 {
+    margin-top: 3.5rem;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+  }
+  .career {
+    list-style: none;
+    margin-top: 1rem;
+  }
+  .career li {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--ink-700);
+  }
+  .career-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+    color: var(--mist-300);
+  }
+  .career h3 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--mist-100);
+  }
+  .career-role {
+    color: var(--mist-200);
+  }
+  .about-prose .career p {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+  }
   .about-prose a {
     color: var(--mist-100);
     text-decoration: underline;

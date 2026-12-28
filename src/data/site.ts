@@ -13,8 +13,8 @@ export const site = {
 
 export const hero = {
   eyebrow: "Android at Cash App",
-  headline: ["I build ", "money apps", " for Android."],
-  body: "I lead Android for Cash App's kids' accounts. Before that I worked on the wallets that pay nurses, Uber drivers and gig workers. On my own time I make apps for tides and lifting.",
+  headline: ["I build ", "money apps,", " Android first."],
+  body: "I lead Android for Cash App's kids' accounts, and work on the iOS and backend sides too. Before that I built the wallets that pay nurses, Uber drivers and gig workers. Before that I ran restaurants.",
   primaryCta: { label: "See my projects", href: "#projects" },
 } as const;
 
@@ -31,16 +31,16 @@ export const now = {
   },
   highlights: [
     {
-      label: "Android lead",
-      body: "Sprout, plus the wider Families account and safety systems.",
+      label: "Parental controls",
+      body: "Led the Android work on approved contacts and spending limits, the controls parents use to decide who can pay their kid and how much gets spent.",
     },
     {
-      label: "Beyond Android",
-      body: "I ship features across server, iOS, web and protos too, when that's what it takes to get them out.",
+      label: "Growth",
+      body: "I build Families experiments across backend, iOS and Android, often going from idea to working code in a week or less. One onboarding change increased sponsors by 5.6%.",
     },
     {
       label: "Tooling",
-      body: "Internal talks and AI-assisted developer tools that other engineers on the team use.",
+      body: "Built the first version of Android bug reporting that starts from a screenshot, and taught Git worktrees to 56 engineers at our Mobile Developer Productivity Day.",
     },
   ],
 } as const;
