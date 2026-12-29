@@ -1,0 +1,36 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+import PageIntro from "@/components/ui/PageIntro.astro";
+import ProjectList from "@/components/ui/ProjectList.astro";
+import OpenSource from "@/components/home/OpenSource.astro";
+---
+
+<BaseLayout
+  title="Projects"
+  description="Apps Joshua Swigut builds outside of work, including Eventide and Oops All PRs, plus open source contributions to Goose and Android tooling."
+>
+  <SiteHeader />
+  <main>
+    <PageIntro
+      eyebrow="Outside of work"
+      title="Projects"
+      lede="Apps I build and run myself, and the open source projects I've contributed to."
+    />
+    <section class="section projects-section">
+      <div class="wrap">
+        <ProjectList />
+      </div>
+    </section>
+    <OpenSource />
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .projects-section {
+    padding-top: clamp(1rem, 3vw, 2rem);
+    padding-bottom: 0;
+  }
+</style>

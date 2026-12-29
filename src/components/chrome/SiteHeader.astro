@@ -89,7 +89,7 @@ import { nav, site } from "@/data/site";
   .nav-links a:not(.nav-cta):hover::after {
     width: 100%;
   }
-  .nav-cta {
+  .nav-links .nav-cta {
     color: var(--ink-950) !important;
     background: var(--paper);
     padding: 0.6rem 1.1rem;
@@ -98,7 +98,7 @@ import { nav, site } from "@/data/site";
       transform 0.3s var(--ease),
       box-shadow 0.3s var(--ease);
   }
-  .nav-cta:hover {
+  .nav-links .nav-cta:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.7);
   }
@@ -134,7 +134,7 @@ import { nav, site } from "@/data/site";
       font-size: 0.9rem;
       padding: 0.6rem 0;
     }
-    .nav-cta {
+    .nav-links .nav-cta {
       margin-top: 0.5rem;
     }
     :global(body.nav-open) .nav-links {

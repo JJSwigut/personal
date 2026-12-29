@@ -8,14 +8,14 @@ export const site = {
   email: "jjswigut@gmail.com",
   url: "https://jjswigut.com",
   description:
-    "Joshua Swigut — Android engineer building mobile products that feel tactile, deliberate, and alive.",
+    "Joshua Swigut is an Android engineer at Cash App, where he leads Android for kids' accounts. He also builds his own apps in Kotlin.",
 } as const;
 
 export const hero = {
-  eyebrow: "Android Engineer · Personal Internet Home",
-  headline: ["I build apps that feel ", "tactile,", " deliberate & alive."],
-  body: "Android engineer shipping mobile products people actually feel — with a soft spot for developer experience, side experiments, and the odd internet artifact.",
-  primaryCta: { label: "View Selected Work", href: "#work" },
+  eyebrow: "Android at Cash App",
+  headline: ["I build ", "money apps,", " Android first."],
+  body: "I lead Android for Cash App's kids' accounts, and work on the iOS and backend sides too. Before that I built the wallets that pay nurses, Uber drivers and gig workers. Before that I ran restaurants.",
+  primaryCta: { label: "See my projects", href: "#projects" },
 } as const;
 
 export const now = {
@@ -23,55 +23,37 @@ export const now = {
   company: "Cash App",
   parent: "Block, Inc.",
   role: "Software Engineer",
-  headline: ["Building money tools ", "families can trust", "."],
-  body: "These days I'm a software engineer at Cash App, working on Cash App Families. Lately that's meant Sprout — Cash App's managed accounts for kids 6 to 12 — where I lead Android and partner across server, iOS, and web to ship the account and safety systems end to end.",
+  headline: ["Cash App accounts for ", "kids 6 to 12", "."],
+  body: "I work on Cash App Families and lead Android for Sprout, our parent-managed accounts for kids. It launched in April 2026: parents open and run the account, and kids get a debit card and savings that earn interest.",
+  link: {
+    label: "Read the launch announcement",
+    href: "https://cash.app/press/managed-accounts-families",
+  },
   highlights: [
     {
-      label: "Technical leadership",
-      body: "Leading Android for Sprout — managed accounts for kids 6 to 12 — and the broader Cash App Families account and safety systems.",
+      label: "Parental controls",
+      body: "Led the Android work on approved contacts and spending limits, the controls parents use to decide who can pay their kid and how much gets spent.",
     },
     {
-      label: "Full-stack delivery",
-      body: "Shipping features end to end across Android, server, iOS, web, and protos — the systems, not just the screens.",
+      label: "Growth",
+      body: "I build Families experiments across backend, iOS and Android, often going from idea to working code in a week or less. One onboarding change increased sponsors by 5.6%.",
     },
     {
-      label: "Raising the team",
-      body: "Internal talks and AI-assisted developer tooling that other engineers actually adopt — making the whole team faster, not just me.",
-    },
-  ],
-} as const;
-
-export const pointOfView = {
-  quote: [
-    "The best software feels like it was ",
-    "made by hand",
-    " — fast, honest, and quietly considered down to the last detail.",
-  ],
-  pillars: [
-    {
-      title: "Craft over noise",
-      body: "I sweat the small interactions — motion, timing, haptics, empty states. The stuff users don't notice until it's missing.",
-    },
-    {
-      title: "Developer experience",
-      body: "Good products come from happy teams. I invest in tooling, architecture, and DX so shipping stays fast and fun.",
-    },
-    {
-      title: "Always building",
-      body: "Side experiments, dApps, and tiny tools keep my hands dirty and my taste sharp. The web should be a place to tinker.",
+      label: "Tooling",
+      body: "Built the first version of Android bug reporting that starts from a screenshot, and taught Git worktrees to 56 engineers at our Mobile Developer Productivity Day.",
     },
   ],
 } as const;
 
 export const closing = {
-  eyebrow: "Let's connect",
-  headline: ["Got something", "worth building?"],
+  eyebrow: "Contact",
+  headline: ["Want to talk?", "Email me."],
 } as const;
 
 export const nav = [
   { label: "Work", href: "/work" },
+  { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Experiments", href: "/experiments" },
   { label: "Writings", href: "/writings" },
   { label: "Reading", href: "/reading" },
 ] as const;

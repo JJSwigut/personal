@@ -14,9 +14,7 @@ import SocialLinks from "@/components/ui/SocialLinks.astro";
         </span>
       </h1>
       <p class="hero-sub anim d4">
-        <strong>{site.role}</strong>{
-          hero.body.slice(site.role.length)
-        }
+        {hero.body}
       </p>
       <div class="hero-actions anim d5">
         <a href={hero.primaryCta.href} class="btn-primary">

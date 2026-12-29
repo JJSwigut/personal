@@ -4,51 +4,63 @@ import SiteHeader from "@/components/chrome/SiteHeader.astro";
 import SiteFooter from "@/components/chrome/SiteFooter.astro";
 import PageIntro from "@/components/ui/PageIntro.astro";
 import SocialLinks from "@/components/ui/SocialLinks.astro";
+import { career } from "@/data/career";
 import { site } from "@/data/site";
 ---
 
 <BaseLayout
   title="About"
-  description="About Joshua Swigut — an Android engineer in Buffalo, NY focused on tactile, well-crafted mobile products."
+  description="Joshua Swigut is an Android engineer in Buffalo, NY. He leads Android for Cash App's kids' accounts and builds his own Kotlin apps."
 >
   <SiteHeader />
   <main>
     <PageIntro
       eyebrow="Who's behind this"
       title="About"
-      lede="I'm Josh — an Android engineer who cares a little too much about how software feels."
+      lede="I'm Josh. I'm an Android engineer at Cash App, and I live in Buffalo."
     />
 
     <section class="section about-section">
       <div class="wrap about-grid">
         <div class="about-prose reveal">
           <p>
-            I build mobile products for a living, mostly on Android. These days I'm a software
-            engineer at <em>Cash App</em>, working on Cash App Families. Lately that's meant
-            Sprout — Cash App's managed accounts for kids 6 to 12 — where I lead Android and
-            partner across server, iOS, and web to ship the account and safety systems end to end.
+            I got into software the long way. I managed a Chipotle, then helped run a Red Robin, and
+            in 2021 I left restaurants for an Android job at Branch.
           </p>
           <p>
-            Before Cash App, I spent years in fintech shipping consumer wallets, instant-pay, and
-            banking experiences for hourly and gig workers across the Branch platform — apps like
-            ShiftKey Wallet, Paymint, the Uber Pro Card, and Nursa Direct.
+            At <a href="/work">Branch</a> I worked on apps that get hourly and gig workers paid
+            sooner, including the Uber Pro Card and Nursa Direct. I joined Cash App in 2024 to work
+            on Families, where I lead Android for Sprout, the parent-managed accounts for kids 6 to
+            12. I work in the iOS and backend code as well.
           </p>
           <p>
-            What keeps me interested isn't the category — it's the craft. I like the part of the job
-            where a flow goes from working to <em>feeling right</em>: the timing of a transition, the
-            honesty of a loading state, the quiet confidence of an interface that never makes you
-            guess. Good software feels handmade, and I chase that feeling.
+            I like working on developer tools as much as apps. I teach internal sessions, build
+            AI-assisted tooling for my team, and contribute to open source. The chat search in
+            <a href="https://github.com/aaif-goose/goose/pull/1790">Goose's desktop app</a> started
+            as my pull request.
           </p>
           <p>
-            I also care about the experience on the other side of the screen — the developer one. I
-            invest in tooling, architecture, and the small ergonomics that keep a team shipping fast
-            and enjoying the work. Happy engineers build better products.
+            Outside of work I build <a href="/projects">my own apps</a>. Eventide is for checking
+            tides and marine weather, and Oops All PRs is a workout log for Android and iOS. I also
+            make music, which is on
+            <a href="https://www.soundcloud.com/swigut">SoundCloud</a>.
           </p>
-          <p>
-            Outside of the day job I'm usually building something small — personal tools, on-chain
-            experiments, pay-per-call APIs, the occasional internet oddity. And when I'm not writing
-            code, I'm probably making music.
-          </p>
+
+          <h2>Where I've worked</h2>
+          <ol class="career">
+            {
+              career.map((job) => (
+                <li>
+                  <div class="career-head">
+                    <h3>{job.company}</h3>
+                    <span>{job.dates}</span>
+                  </div>
+                  <div class="career-role">{job.role}</div>
+                  <p>{job.summary}</p>
+                </li>
+              ))
+            }
+          </ol>
         </div>
 
         <aside class="about-side reveal">
@@ -56,8 +68,8 @@ import { site } from "@/data/site";
             <h3>Currently</h3>
             <ul>
               <li>Software Engineer @ Cash App</li>
-              <li>Tinkering with x402 / agent-payable APIs</li>
-              <li>Making tracks on SoundCloud</li>
+              <li>Building Eventide and Oops All PRs</li>
+              <li>Making music</li>
             </ul>
           </div>
           <div class="side-block">
@@ -80,6 +92,51 @@ import { site } from "@/data/site";
 </BaseLayout>
 
 <style>
+  .about-prose h2 {
+    margin-top: 3.5rem;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+  }
+  .career {
+    list-style: none;
+    margin-top: 1rem;
+  }
+  .career li {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--ink-700);
+  }
+  .career-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+    color: var(--mist-300);
+  }
+  .career h3 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--mist-100);
+  }
+  .career-role {
+    color: var(--mist-200);
+  }
+  .about-prose .career p {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+  }
+  .about-prose a {
+    color: var(--mist-100);
+    text-decoration: underline;
+    text-decoration-color: var(--ink-500);
+    text-underline-offset: 0.25em;
+  }
+  .about-prose a:hover {
+    color: var(--aqua);
+  }
   .about-section {
     padding-top: clamp(1rem, 3vw, 2rem);
   }
